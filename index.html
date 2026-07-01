@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BPSC Prelims Mock Test Series</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BPSC Prelims Practice</p>
+          <h1>BPSC Mock Test Series</h1>
+        </div>
+        <div class="top-actions">
+          <label class="select-wrap">
+            <span>Language</span>
+            <select id="languageSelect">
+              <option value="both">English + Hindi</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section id="dashboardView" class="view active">
+          <div class="dashboard-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Full Length Tests 1-5</p>
+              <h2>General Studies, 150 questions, 120 minutes each</h2>
+              <p>
+                A bilingual slightly-hard mock test series built on the BPSC Prelims style:
+                history, Bihar special, polity, economy, geography, environment, science,
+                and mental ability.
+              </p>
+              <div class="hero-actions">
+                <button id="startBtn" class="primary-btn">Start Test 1</button>
+                <button id="resumeBtn" class="secondary-btn hidden">Resume Attempt</button>
+              </div>
+            </div>
+            <div class="omr-visual" aria-hidden="true">
+              <div class="omr-sheet">
+                <div class="sheet-head"></div>
+                <div class="bubble-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="series-section" aria-labelledby="seriesTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Test Series</p>
+                <h2 id="seriesTitle">25 Mock Test Slots</h2>
+              </div>
+              <p>Tests 1-5 are active now. The remaining slots are ready for future papers.</p>
+            </div>
+            <div id="seriesGrid" class="series-grid"></div>
+          </section>
+        </section>
+
+        <section id="examView" class="view">
+          <div class="exam-layout">
+            <section class="exam-main" aria-live="polite">
+              <div class="exam-status">
+                <div>
+                  <p class="eyebrow">Mock Test 1</p>
+                  <h2 id="questionCounter">Question 1 of 150</h2>
+                </div>
+                <div class="timer-box">
+                  <span>Time Left</span>
+                  <strong id="timer">02:00:00</strong>
+                </div>
+              </div>
+
+              <article class="question-panel">
+                <div class="question-meta">
+                  <span id="sectionTag">History</span>
+                  <span id="difficultyTag">Medium</span>
+                </div>
+                <div id="questionText" class="question-text"></div>
+                <div id="optionsList" class="options-list"></div>
+              </article>
+
+              <div class="question-actions">
+                <button id="prevBtn" class="secondary-btn">Previous</button>
+                <button id="clearBtn" class="ghost-btn">Clear</button>
+                <button id="markBtn" class="ghost-btn">Mark Review</button>
+                <button id="nextBtn" class="secondary-btn">Next</button>
+              </div>
+            </section>
+
+            <aside class="exam-sidebar">
+              <div class="attempt-card">
+                <h3>Attempt Status</h3>
+                <div class="status-grid">
+                  <div><strong id="answeredCount">0</strong><span>Answered</span></div>
+                  <div><strong id="markedCount">0</strong><span>Marked</span></div>
+                  <div><strong id="unansweredCount">150</strong><span>Left</span></div>
+                </div>
+              </div>
+              <div class="palette-wrap">
+                <h3>Question Palette</h3>
+                <div id="questionPalette" class="question-palette"></div>
+              </div>
+              <button id="submitBtn" class="submit-btn">Submit Test</button>
+              <button id="exitBtn" class="ghost-btn full">Back to Series</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="resultView" class="view">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h2 id="resultTitle">Mock Test 1 Analysis</h2>
+            </div>
+            <div class="result-actions">
+              <button id="printBtn" class="secondary-btn">Print Result</button>
+              <button id="retakeBtn" class="ghost-btn">Retake</button>
+            </div>
+          </div>
+
+          <div class="score-strip">
+            <div class="score-main">
+              <span>Score</span>
+              <strong id="scoreValue">0 / 150</strong>
+              <p id="percentValue">0%</p>
+            </div>
+            <div class="score-stat correct"><strong id="correctValue">0</strong><span>Correct</span></div>
+            <div class="score-stat wrong"><strong id="wrongValue">0</strong><span>Wrong</span></div>
+            <div class="score-stat blank"><strong id="blankValue">0</strong><span>Unanswered</span></div>
+          </div>
+
+          <section class="analysis-section">
+            <div class="section-title compact">
+              <div>
+                <p class="eyebrow">Breakdown</p>
+                <h2>Section Performance</h2>
+              </div>
+            </div>
+            <div id="sectionAnalysis" class="section-analysis"></div>
+          </section>
+
+          <section class="answer-section">
+            <div class="section-title compact">
+              <div>
+                <p class="eyebrow">Review</p>
+                <h2>Answer Key With Explanation</h2>
+              </div>
+            </div>
+            <div id="answerKey" class="answer-key"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <noscript>This mock test needs JavaScript enabled.</noscript>
+    <script src="questions.js"></script>
+    <script src="extra-tests.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
